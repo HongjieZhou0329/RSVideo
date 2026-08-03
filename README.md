@@ -1,25 +1,74 @@
-# RSVideo
+# RSVideo: Evidence-Aware Visual Token Selection for Video Reasoning
 
-Minimal research-code release for RSVideo-style visual token selection, evidence parsing, reward calculation, and RSVideo10K data packaging.
+<p align="center">
+  A minimal, modular research-code release for evidence-aware visual token selection, response parsing, reward calculation, and RSVideo10K data preparation.
+</p>
 
-This repository intentionally contains source code only. Videos, benchmark JSONL files, model checkpoints, private paths, and experiment outputs are excluded from the release.
+<p align="center">
+  <a href="https://github.com/HongjieZhou0329/RSVideo"><img src="https://img.shields.io/badge/Release-source--only-2f6f9f" alt="Source-only release"></a>
+  <a href="https://github.com/HongjieZhou0329/RSVideo/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="MIT License"></a>
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.10%2B-blue.svg" alt="Python 3.10+"></a>
+</p>
 
-## What is included
+## 🔥 News
 
-- `model/`: PyTorch implementation of the RSVideo visual compression module.
-- `model/evidence.py`: canonical temporal/regional evidence parsing and token-mask utilities.
-- `model/rewards.py`: evidence-aware reward terms and group-normalized advantages.
-- `dataset/`: RSVideo10K public-record validation, deterministic selection, auditing, and materialization helpers.
-- `tests/`: small smoke tests that do not require the private benchmark data.
+- **2026.08** — The minimal source-code release is available on GitHub.
+- This release focuses on a clean package boundary and data-free smoke tests. Videos, private benchmark records, checkpoints, and experiment outputs are intentionally not included.
 
-## Quick start
+## 🌞 Overview
 
-The model path requires Python 3.10+ and PyTorch.
+RSVideo is organized around evidence-aware visual token selection for video reasoning. Given visual tokens and a question representation, the model estimates token-level evidence, allocates a fixed visual budget between local evidence and compact background context, and returns the selected/compressed representation together with diagnostic scores.
+
+The release also provides lightweight utilities for parsing canonical temporal/regional evidence tags and computing evidence-aware rewards. The `dataset/` package contains the validation, deterministic selection, audit, and materialization helpers used to prepare an RSVideo10K-style public release.
+
+This repository is a **minimal source release**. It provides the reusable implementation and release contracts, but it does not claim benchmark results and does not bundle the private or media-heavy assets required for a full experiment.
+
+## 🧱 Repository Structure
+
+```text
+RSVideo/
+├── model/
+│   ├── config.py       # Dataclasses and validated model configuration
+│   ├── core.py         # RSVideo visual token selection and compression module
+│   ├── evidence.py     # Canonical response parsing and token-mask utilities
+│   ├── rewards.py      # Evidence, background, cost, and advantage functions
+│   ├── smoke_test.py   # Tiny deterministic end-to-end model check
+│   └── RSVideo.py      # Backward-compatible executable entry point
+├── dataset/
+│   ├── schema.py       # Record types, constants, and path validation
+│   ├── loader.py       # JSONL loading and deterministic record hashing
+│   ├── selection.py    # Candidate preparation and deterministic selection
+│   ├── audit.py        # Aggregate dataset audits and summaries
+│   ├── materialize.py  # Media/package writing helpers
+│   └── RSVideo10K.py   # Backward-compatible dataset CLI entry point
+├── tests/              # Data-free unit tests for the public package surface
+├── docs/               # Release design and implementation notes
+├── requirements.txt    # Runtime dependency floor
+├── pyproject.toml      # Editable-install metadata
+└── LICENSE             # MIT license
+```
+
+The split modules are the preferred import locations. The original entry-point filenames remain available for existing scripts:
+
+```python
+from model import RSVideo, RSVideoConfig, parse_evidence_tag
+from dataset import BuildConfig, load_release, select_records
+```
+
+Key implementation files: [`model/core.py`](model/core.py), [`model/evidence.py`](model/evidence.py), [`model/rewards.py`](model/rewards.py), [`dataset/RSVideo10K.py`](dataset/RSVideo10K.py), and [`tests/`](tests/).
+
+## 🔨 Usage
+
+### Installation
+
+The model implementation requires Python 3.10+ and PyTorch.
 
 ```bash
 python -m venv .venv
+
 # Linux/macOS
 source .venv/bin/activate
+
 # Windows PowerShell
 # .\.venv\Scripts\Activate.ps1
 
@@ -27,60 +76,53 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-Run the data-free package tests:
-
-```bash
-python -m unittest discover -s tests -v
-```
-
-Run the model smoke test:
-
-```bash
-python model/RSVideo.py
-```
-
-Inspect the dataset-release CLI:
-
-```bash
-python dataset/RSVideo10K.py --help
-```
-
-For an editable local install:
+For an editable local installation:
 
 ```bash
 python -m pip install -e .
 ```
 
-## Package layout
+### Package Tests
 
-```text
-model/
-├── config.py       # dataclasses and validated model configuration
-├── core.py         # RSVideo neural module
-├── evidence.py     # response parsing and annotation mapping
-├── rewards.py      # reward and advantage functions
-├── smoke_test.py   # tiny deterministic end-to-end check
-└── RSVideo.py      # backward-compatible executable entrypoint
+The included tests do not require the private benchmark data or video files:
 
-dataset/
-├── schema.py       # records, constants, and path/record validation
-├── loader.py       # JSONL loading and deterministic hashes
-├── selection.py    # candidate preparation and deterministic selection
-├── audit.py        # aggregate audits and summaries
-├── materialize.py  # media/package writing
-└── RSVideo10K.py   # backward-compatible CLI entrypoint
+```bash
+python -m unittest discover -s tests -v
 ```
 
-The split modules are the preferred import locations. The original filenames remain available so existing scripts can transition gradually:
+### Model Smoke Test
+
+After installing PyTorch, run the small deterministic model check:
+
+```bash
+python model/RSVideo.py
+```
+
+The smoke test exercises the model entry point and verifies the shape/selection path on synthetic inputs. It is a packaging check, not a benchmark evaluation.
+
+### Dataset CLI
+
+Inspect the release-preparation command and its options with:
+
+```bash
+python dataset/RSVideo10K.py --help
+```
+
+The dataset helpers can also be imported directly:
 
 ```python
-from model import RSVideo, RSVideoConfig, parse_evidence_tag
-from dataset import BuildConfig, load_release, select_records
+from pathlib import Path
+
+from dataset import BuildConfig, load_release, selection_summary
+
+config = BuildConfig(version="rsvideo10k_10773_v1")
+splits = load_release(Path("release-root"), config=config)
+print(selection_summary(splits))
 ```
 
-## Data directory contract
+## 📦 Dataset Contract
 
-The dataset builder expects release roots containing split files under `en/`, for example:
+The release builder expects a prepared dataset root with English split files and relative media references:
 
 ```text
 release-root/
@@ -92,14 +134,31 @@ release-root/
     └── ...
 ```
 
-Each public record must use relative `media/...` references. The validation layer rejects absolute paths, unsafe path components, non-English public text, malformed options, and duplicate identities. Refer to the function docstrings in `dataset/schema.py` and `dataset/RSVideo10K.py` for the complete release contract.
+Each public record must use relative `media/...` paths. The validation layer checks, among other constraints:
 
-## Reproducibility notes
+- required record fields and supported split names;
+- safe relative paths without absolute-path or traversal leaks;
+- English public text and well-formed multiple-choice options;
+- evidence references for videos and optional visual marks;
+- duplicate identities, split conflicts, and stable public-record hashes.
 
-- Model evaluation defaults to deterministic budget allocation when the module is in evaluation mode.
-- Dataset selection and public-record hashing use canonical JSON and stable sorting.
-- The repository does not claim benchmark numbers; results must be generated from a separately prepared dataset and recorded with the relevant experiment configuration.
+The complete contract is documented in the function docstrings in [`dataset/schema.py`](dataset/schema.py) and [`dataset/RSVideo10K.py`](dataset/RSVideo10K.py).
+
+## 🔁 Reproducibility
+
+- Evaluation-mode budget allocation is deterministic by default.
+- Dataset selection and public-record digests use canonical JSON and stable sorting.
+- Tests use synthetic, data-free inputs and are safe to run before preparing the private/media-heavy dataset.
+- Full benchmark reproduction requires the separately prepared dataset, model configuration, hardware environment, and experiment scripts maintained by the project.
+
+## ⭐ Citation
+
+If you use this repository in an academic project, please cite the associated RSVideo paper when the final bibliographic record is available. The citation block below is intentionally omitted until the authoritative paper metadata is finalized; this release does not fabricate author, venue, or arXiv information.
+
+## 🎺 Statement
+
+This repository is provided as a compact research-code release for inspection, extension, and reproducibility work. For questions, bug reports, or collaboration requests, please open an issue in the [RSVideo repository](https://github.com/HongjieZhou0329/RSVideo).
 
 ## License
 
-Released under the MIT License. See [LICENSE](LICENSE).
+Released under the MIT License. See [`LICENSE`](LICENSE).
