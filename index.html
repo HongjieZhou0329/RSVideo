@@ -1,28 +1,304 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RSVideo</title>
-  <style>
-    :root{color-scheme:light}
-    *{box-sizing:border-box}
-    body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f4f7fb;color:#132238}
-    main{max-width:760px;margin:12vh auto;padding:48px 28px;text-align:center}
-    .card{background:#fff;border-radius:24px;padding:48px 28px;box-shadow:0 18px 50px rgba(27,57,92,.12)}
-    h1{margin:0 0 16px;font-size:clamp(42px,8vw,72px);letter-spacing:.04em}
-    p{margin:12px auto;line-height:1.8;color:#52647a}
-    .tag{display:inline-block;margin-bottom:22px;padding:7px 14px;border-radius:999px;background:#e8f1ff;color:#2064c2;font-size:14px}
-  </style>
+  <meta name="description" content="RSVideo: a benchmark and evidence-aware framework for remote-sensing video understanding.">
+  <title>RSVideo · Remote-Sensing Video Understanding</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="brand" href="#overview" aria-label="RSVideo overview">
+        <span class="brand-mark" aria-hidden="true">RS</span>
+        <span>RSVideo</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
+        <a href="#overview">Overview</a>
+        <a href="#dataset">Dataset</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#examples">Examples</a>
+        <a href="#bibtex">BibTeX</a>
+      </nav>
+    </div>
+  </header>
+
   <main>
-    <section class="card">
-      <div class="tag">GitHub Pages</div>
-      <h1>RSVideo</h1>
-      <p>欢迎来到 RSVideo 项目主页。</p>
-      <p>网页已成功部署，后续可以继续上传正式项目内容。</p>
+    <section id="overview" class="hero section-dark">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-orbit hero-orbit-one" aria-hidden="true"></div>
+      <div class="hero-orbit hero-orbit-two" aria-hidden="true"></div>
+      <div class="hero-inner section-shell">
+        <div class="hero-copy">
+          <p class="eyebrow">Remote-sensing video understanding · CVPR 2026 public version</p>
+          <h1>RSVideo: Are Your Vision-Language Models<br>Ready for Remote Sensing Videos?</h1>
+          <p class="hero-lede">A continuous-video benchmark and evidence-aware training framework for finding the right target, frame, and scene context before answering.</p>
+          <div class="authors">
+            <p>Hongjie Zhou<sup>1,2,*</sup> · Shiqin Wang<sup>1,*</sup> · Haoyang Chen<sup>1,2,*</sup> · Haonan Guo<sup>1,2</sup></p>
+            <p>Di Wang<sup>1,2,†</sup> · Juhua Liu<sup>1</sup> · Fu Lin<sup>1</sup> · Yong Luo<sup>1,†</sup></p>
+            <p class="affiliations"><sup>1</sup> Wuhan University · <sup>2</sup> Zhongguancun Academy</p>
+            <p class="author-note"><sup>*</sup> Equal contribution · <sup>†</sup> Corresponding authors · d_wang@whu.edu.cn, luoyong@whu.edu.cn</p>
+          </div>
+          <div class="hero-actions" aria-label="Project resources">
+            <a class="button button-ghost" href="#overview">Paper <span aria-hidden="true">↗</span></a>
+            <a class="button button-ghost" href="#method">Code <span aria-hidden="true">↓</span></a>
+            <a class="button button-ghost" href="#dataset">Dataset <span aria-hidden="true">↓</span></a>
+            <a class="button button-ghost" href="#bibtex">BibTeX <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <div class="hero-figure-wrap">
+          <figure class="hero-figure">
+            <img src="assets/figures/fig1.png" alt="Comparison of vision-language model accuracy on natural videos and remote-sensing videos">
+            <figcaption>Remote-sensing video understanding remains substantially harder than natural-video understanding.</figcaption>
+          </figure>
+          <div class="hero-chip chip-one">small targets</div>
+          <div class="hero-chip chip-two">temporal evidence</div>
+        </div>
+      </div>
+      <div class="scroll-cue" aria-hidden="true"><span></span> scroll to explore</div>
+    </section>
+
+    <section class="section section-light intro-section">
+      <div class="section-shell intro-grid">
+        <div>
+          <p class="eyebrow eyebrow-dark">The question</p>
+          <h2>Can current vision-language models understand what happens in remote-sensing videos?</h2>
+        </div>
+        <div class="intro-text">
+          <p>RSVideo studies continuous video question answering from UAV and satellite viewpoints. The benchmark asks models to identify small targets, follow short-lived events, and reason over spatial and temporal relationships that are easy to miss when the evidence occupies only a few frames or pixels.</p>
+          <p>Our central observation is simple: a correct answer depends on knowing <em>where</em> and <em>when</em> the evidence appears, not only on recognizing the scene category.</p>
+        </div>
+      </div>
+      <div class="section-shell stats-grid" aria-label="RSVideo dataset statistics">
+        <div class="stat-card"><strong>10,773</strong><span>QA instances</span></div>
+        <div class="stat-card"><strong>4,629</strong><span>evidence clips</span></div>
+        <div class="stat-card"><strong>1,473,150</strong><span>decoded frames</span></div>
+        <div class="stat-card"><strong>17.02 h</strong><span>video duration</span></div>
+        <div class="stat-card"><strong>8</strong><span>public sources</span></div>
+        <div class="stat-card"><strong>26</strong><span>open-source VLM backbones</span></div>
+      </div>
+    </section>
+
+    <section id="challenge" class="section section-dark challenge-section">
+      <div class="section-shell">
+        <div class="section-heading split-heading">
+          <div>
+            <p class="eyebrow">Why this is different</p>
+            <h2>Remote-sensing videos compress the evidence.</h2>
+          </div>
+          <p>Overhead viewpoints, repetitive textures, and fast-changing targets create a gap between seeing a scene and explaining what happened inside it.</p>
+        </div>
+        <div class="challenge-grid">
+          <article class="challenge-card">
+            <span class="card-index">01</span>
+            <h3>Small Targets</h3>
+            <p>Vehicles, people, and other relevant objects may occupy only a small fraction of the frame, making global visual summaries unreliable.</p>
+            <span class="evidence-tag">spatial focus</span>
+          </article>
+          <article class="challenge-card">
+            <span class="card-index">02</span>
+            <h3>Short-lived Events</h3>
+            <p>Actions and state changes can last for only a brief temporal window. A few sampled frames may erase the event that answers the question.</p>
+            <span class="evidence-tag">temporal focus</span>
+          </article>
+          <article class="challenge-card">
+            <span class="card-index">03</span>
+            <h3>Scene-constrained Relations</h3>
+            <p>Answers often depend on roads, buildings, boundaries, nearby targets, movement direction, and the order of multiple events.</p>
+            <span class="evidence-tag">spatiotemporal reasoning</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="dataset" class="section section-light">
+      <div class="section-shell">
+        <div class="section-heading">
+          <p class="eyebrow eyebrow-dark">Dataset</p>
+          <h2>RSVideo-10K turns continuous video into auditable questions.</h2>
+          <p>Every item is a five-choice question grounded in a released video clip. RSVideo-Instruct supports training and validation, while RSVideo-Bench is a locked test set for controlled evaluation.</p>
+        </div>
+        <figure class="wide-figure">
+          <img src="assets/figures/rsv10k-overview.png" alt="Overview of the RSVideo-10K dataset composition, source distribution, and capability groups">
+          <figcaption>RSVideo-10K combines eight public sources, audited evidence clips, and a shared taxonomy for perception and reasoning.</figcaption>
+        </figure>
+        <div class="dataset-grid">
+          <div class="dataset-copy">
+            <div class="split-stats">
+              <div><strong>5,651</strong><span>train</span></div>
+              <div><strong>2,391</strong><span>validation</span></div>
+              <div><strong>2,731</strong><span>fixed test</span></div>
+            </div>
+            <p>All questions use one shared annotation protocol. Evidence fields identify the relevant temporal window and, when needed, the spatial target region. The fixed test set contains 653 L1 Perception items and 2,078 L2 Reasoning items.</p>
+            <div class="mini-note"><span class="dot dot-cyan"></span> RSVideo-Instruct: 8,042 train/validation instances</div>
+            <div class="mini-note"><span class="dot dot-orange"></span> RSVideo-Bench: 2,731 held-out instances</div>
+          </div>
+          <figure class="pipeline-figure">
+            <img src="assets/figures/pipeline.png" alt="RSVideo data construction pipeline from public videos to expert-reviewed release">
+            <figcaption>Public videos → decoding and screening → evidence grounding → QA construction → expert review → release.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="taxonomy" class="section section-muted">
+      <div class="section-shell">
+        <div class="section-heading split-heading">
+          <div>
+            <p class="eyebrow eyebrow-dark">Task taxonomy</p>
+            <h2>Two levels, seven capability groups.</h2>
+          </div>
+          <p>The taxonomy separates what a model can perceive from how it reasons about change, relations, and evidence across time.</p>
+        </div>
+        <div class="taxonomy-grid">
+          <details class="taxonomy-panel" open>
+            <summary><span class="taxonomy-level">L1</span><span><strong>Perception</strong><small>What is visible?</small></span><span class="summary-mark">+</span></summary>
+            <div class="taxonomy-items">
+              <span>Scene Perception</span>
+              <span>Target Perception</span>
+              <span>Action Perception</span>
+            </div>
+          </details>
+          <details class="taxonomy-panel" open>
+            <summary><span class="taxonomy-level taxonomy-level-orange">L2</span><span><strong>Reasoning</strong><small>What happened, where, and how did it change?</small></span><span class="summary-mark">+</span></summary>
+            <div class="taxonomy-items">
+              <span>Complex-Environment Reasoning</span>
+              <span>Spatiotemporal Evolution Reasoning</span>
+              <span>Spatiotemporal Localization Reasoning</span>
+              <span>Spatiotemporal Consistency Reasoning</span>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="benchmark" class="section section-dark">
+      <div class="section-shell">
+        <div class="section-heading">
+          <p class="eyebrow">RSVideo-Bench</p>
+          <h2>A fixed protocol for evidence-grounded evaluation.</h2>
+          <p>All models receive the same video question and five answer choices. Scores are computed over the fixed 2,731-item test set, making it possible to compare backbones and training strategies under a shared input and evaluation budget.</p>
+        </div>
+        <div class="benchmark-grid">
+          <article class="benchmark-card benchmark-card-cyan">
+            <div class="benchmark-label">L1 Perception</div>
+            <h3>What is visible?</h3>
+            <p>Scene, target, and action perception tasks test whether the model can identify the relevant content in overhead video.</p>
+            <strong>653 items</strong>
+          </article>
+          <article class="benchmark-card benchmark-card-orange">
+            <div class="benchmark-label">L2 Reasoning</div>
+            <h3>What happened, where, and when?</h3>
+            <p>Reasoning tasks connect targets, relations, trajectories, state changes, and temporal order across multiple frames.</p>
+            <strong>2,078 items</strong>
+          </article>
+        </div>
+        <div class="protocol-strip"><span>01</span> same video input <span>02</span> one question <span>03</span> five choices <span>04</span> fixed test set <span>05</span> accuracy</div>
+      </div>
+    </section>
+
+    <section id="method" class="section section-light">
+      <div class="section-shell">
+        <div class="section-heading split-heading">
+          <div>
+            <p class="eyebrow eyebrow-dark">Method</p>
+            <h2>RSVideo learns to keep the evidence that matters.</h2>
+          </div>
+          <p>Evidence-aware initialization and reinforcement learning work together to select informative spatiotemporal tokens while compressing redundant background context under a fixed visual-token budget.</p>
+        </div>
+        <div class="method-flow" aria-label="RSVideo evidence focusing flow">
+          <div class="method-step"><span>01</span><strong>Video + Question</strong><small>Start with continuous visual context and the task query.</small></div>
+          <div class="method-connector" aria-hidden="true">→</div>
+          <div class="method-step"><span>02</span><strong>Evidence Scoring</strong><small>Combine saliency, question relevance, change, and region priors.</small></div>
+          <div class="method-connector" aria-hidden="true">→</div>
+          <div class="method-step"><span>03</span><strong>Spatiotemporal Focusing</strong><small>Preserve high-value tokens from the right places and moments.</small></div>
+          <div class="method-connector" aria-hidden="true">→</div>
+          <div class="method-step"><span>04</span><strong>Background Compression</strong><small>Reduce redundant context into compact question-related slots.</small></div>
+          <div class="method-connector" aria-hidden="true">→</div>
+          <div class="method-step method-step-final"><span>05</span><strong>Evidence-grounded Answer</strong><small>Generate the final answer from a sparse visual sequence.</small></div>
+        </div>
+        <figure class="wide-figure method-figure">
+          <img src="assets/figures/hot.png" alt="Heatmap-style visualization of evidence focusing in the RSVideo method">
+          <figcaption>Evidence focusing is designed to preserve target- and question-relevant visual tokens while keeping scene context compact.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="results" class="section section-dark">
+      <div class="section-shell">
+        <div class="section-heading split-heading">
+          <div>
+            <p class="eyebrow">Results</p>
+            <h2>The bottleneck is evidence, not just model scale.</h2>
+          </div>
+          <p>Across a diverse set of vision-language backbones, evidence-aware training consistently improves performance on the fixed RSVideo-Bench test set.</p>
+        </div>
+        <div class="results-metrics">
+          <div class="result-metric"><strong>+9.01%</strong><span>maximum absolute improvement</span><small>InternVL3.5-14B</small></div>
+          <div class="result-metric result-metric-accent"><strong>40.63%</strong><span>best RSVideo-Bench accuracy</span><small>Qwen3.6-27B</small></div>
+          <div class="result-metric"><strong>26</strong><span>evaluated open-source backbones</span><small>1B → 241B parameters</small></div>
+        </div>
+        <div class="comparison-grid">
+          <div class="comparison-card">
+            <div class="comparison-title"><span>Training strategy</span><span>relative trend</span></div>
+            <div class="comparison-row"><span>Direct Inference</span><i style="--bar: 62%"></i><b>baseline</b></div>
+            <div class="comparison-row"><span>Evidence-aware SFT</span><i style="--bar: 76%"></i><b>+ supervision</b></div>
+            <div class="comparison-row is-highlight"><span>RSVideo</span><i style="--bar: 100%"></i><b>best across backbones</b></div>
+          </div>
+          <div class="gap-card">
+            <div class="comparison-title"><span>Video understanding gap</span><span>average accuracy</span></div>
+            <div class="gap-values"><div><strong>69.7%</strong><span>natural videos</span></div><div class="gap-arrow">− 40.7 pts →</div><div><strong>29.0%</strong><span>remote sensing</span></div></div>
+            <p>Models that perform well on natural videos still struggle when relevant evidence is small, distant, and distributed across time.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="examples" class="section section-light">
+      <div class="section-shell">
+        <div class="section-heading">
+          <p class="eyebrow eyebrow-dark">Qualitative examples</p>
+          <h2>Six questions that make the challenge concrete.</h2>
+          <p>Each example highlights a different way the answer depends on localized visual evidence instead of a single global scene impression.</p>
+        </div>
+        <div class="examples-grid">
+          <article class="example-card"><img src="assets/figures/example-target-identification.png" alt="Remote-sensing video example for target identification"><div class="example-body"><span>Target perception</span><h3>Target identification</h3><p>Which object is the question referring to?</p><small>Evidence: local appearance and scene context.</small></div></article>
+          <article class="example-card"><img src="assets/figures/example-target-counting.png" alt="Remote-sensing video example for target counting"><div class="example-body"><span>Target perception</span><h3>Target counting</h3><p>How many relevant targets are visible?</p><small>Evidence: small-object coverage across frames.</small></div></article>
+          <article class="example-card"><img src="assets/figures/example-action-recognition.png" alt="Remote-sensing video example for action recognition"><div class="example-body"><span>Action perception</span><h3>Action recognition</h3><p>What action is taking place?</p><small>Evidence: target state and short-lived motion.</small></div></article>
+          <article class="example-card"><img src="assets/figures/example-action-transition.png" alt="Remote-sensing video example for action transition"><div class="example-body"><span>Evolution reasoning</span><h3>Action transition</h3><p>How does the target state change?</p><small>Evidence: ordered frames around the transition.</small></div></article>
+          <article class="example-card"><img src="assets/figures/example-temporal-ordering.png" alt="Remote-sensing video example for temporal ordering"><div class="example-body"><span>Temporal reasoning</span><h3>Temporal ordering</h3><p>Which event happens first?</p><small>Evidence: event sequence rather than appearance alone.</small></div></article>
+          <article class="example-card"><img src="assets/figures/example-reidentification.png" alt="Remote-sensing video example for target re-identification after occlusion"><div class="example-body"><span>Consistency reasoning</span><h3>Re-identification after occlusion</h3><p>Is the target still the same object?</p><small>Evidence: identity continuity across missing views.</small></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="bibtex" class="section section-muted bibtex-section">
+      <div class="section-shell bibtex-grid">
+        <div>
+          <p class="eyebrow eyebrow-dark">Citation</p>
+          <h2>Bring RSVideo into your next project.</h2>
+          <p>The BibTeX entry will be added after the paper version is finalized.</p>
+        </div>
+        <div class="bibtex-box">
+          <div class="bibtex-toolbar"><span>RSVideo citation · coming soon</span><button class="copy-button" type="button" disabled data-copy-bibtex>Copy BibTeX</button></div>
+          <pre id="paper-bibtex"></pre>
+          <p class="copy-status" aria-live="polite"></p>
+        </div>
+      </div>
     </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="section-shell footer-inner">
+      <div><strong>RSVideo</strong><span>Remote-sensing video understanding</span></div>
+      <div><span>Wuhan University · Zhongguancun Academy</span><a href="assets/main.pdf">Read the paper ↗</a></div>
+    </div>
+  </footer>
 </body>
 </html>
