@@ -80,8 +80,8 @@
         <div class="stat-card"><strong>4,629</strong><span>evidence clips</span></div>
         <div class="stat-card"><strong>1,473,150</strong><span>decoded frames</span></div>
         <div class="stat-card"><strong>17.02 h</strong><span>video duration</span></div>
-        <div class="stat-card"><strong>8</strong><span>public sources</span></div>
-        <div class="stat-card"><strong>26</strong><span>open-source VLM backbones</span></div>
+        <div class="stat-card"><strong>2</strong><span>core capabilities</span></div>
+        <div class="stat-card"><strong>17</strong><span>fine-grained subtasks</span></div>
       </div>
     </section>
 
@@ -125,8 +125,8 @@
           <p>Every item is a five-choice question grounded in a released video clip. RSVideo-Instruct supports training and validation, while RSVideo-Bench is a locked test set for controlled evaluation.</p>
         </div>
         <figure class="wide-figure">
-          <img src="assets/figures/rsv10k-overview.png" alt="Overview of the RSVideo-10K dataset composition, source distribution, and capability groups">
-          <figcaption>RSVideo-10K combines eight public sources, audited evidence clips, and a shared taxonomy for perception and reasoning.</figcaption>
+          <img src="assets/figures/rsv10k-overview.png" alt="Overview of the RSVideo-10K dataset composition, source distribution, and two core capabilities">
+          <figcaption>RSVideo-10K combines eight public sources, audited evidence clips, and a taxonomy with two core capabilities and 17 fine-grained subtasks.</figcaption>
         </figure>
         <div class="dataset-grid">
           <div class="dataset-copy">
@@ -135,7 +135,7 @@
               <div><strong>2,391</strong><span>validation</span></div>
               <div><strong>2,731</strong><span>fixed test</span></div>
             </div>
-            <p>All questions use one shared annotation protocol. Evidence fields identify the relevant temporal window and, when needed, the spatial target region. The fixed test set contains 653 L1 Perception items and 2,078 L2 Reasoning items.</p>
+            <p>All questions use one shared annotation protocol. Evidence fields identify the relevant temporal window and, when needed, the spatial target region. The fixed test set contains 653 Perception items and 2,078 Reasoning items.</p>
             <div class="mini-note"><span class="dot dot-cyan"></span> RSVideo-Instruct: 8,042 train/validation instances</div>
             <div class="mini-note"><span class="dot dot-orange"></span> RSVideo-Bench: 2,731 held-out instances</div>
           </div>
@@ -152,13 +152,13 @@
         <div class="section-heading split-heading">
           <div>
             <p class="eyebrow eyebrow-dark">Task taxonomy</p>
-            <h2>Two levels, seven capability groups.</h2>
+            <h2>Two core capabilities, 17 subtasks.</h2>
           </div>
-          <p>The taxonomy separates what a model can perceive from how it reasons about change, relations, and evidence across time.</p>
+          <p>The taxonomy separates what a model can perceive from how it reasons about change, relations, and evidence across time. The groups below summarize the two capabilities; the full benchmark contains 17 fine-grained subtasks.</p>
         </div>
         <div class="taxonomy-grid">
           <details class="taxonomy-panel" open>
-            <summary><span class="taxonomy-level">L1</span><span><strong>Perception</strong><small>What is visible?</small></span><span class="summary-mark">+</span></summary>
+            <summary><span class="taxonomy-level">01</span><span><strong>Perception</strong><small>What is visible?</small></span><span class="summary-mark">+</span></summary>
             <div class="taxonomy-items">
               <span>Scene Perception</span>
               <span>Target Perception</span>
@@ -166,7 +166,7 @@
             </div>
           </details>
           <details class="taxonomy-panel" open>
-            <summary><span class="taxonomy-level taxonomy-level-orange">L2</span><span><strong>Reasoning</strong><small>What happened, where, and how did it change?</small></span><span class="summary-mark">+</span></summary>
+            <summary><span class="taxonomy-level taxonomy-level-orange">02</span><span><strong>Reasoning</strong><small>What happened, where, and how did it change?</small></span><span class="summary-mark">+</span></summary>
             <div class="taxonomy-items">
               <span>Complex-Environment Reasoning</span>
               <span>Spatiotemporal Evolution Reasoning</span>
@@ -187,13 +187,13 @@
         </div>
         <div class="benchmark-grid">
           <article class="benchmark-card benchmark-card-cyan">
-            <div class="benchmark-label">L1 Perception</div>
+            <div class="benchmark-label">Perception</div>
             <h3>What is visible?</h3>
             <p>Scene, target, and action perception tasks test whether the model can identify the relevant content in overhead video.</p>
             <strong>653 items</strong>
           </article>
           <article class="benchmark-card benchmark-card-orange">
-            <div class="benchmark-label">L2 Reasoning</div>
+            <div class="benchmark-label">Reasoning</div>
             <h3>What happened, where, and when?</h3>
             <p>Reasoning tasks connect targets, relations, trajectories, state changes, and temporal order across multiple frames.</p>
             <strong>2,078 items</strong>
