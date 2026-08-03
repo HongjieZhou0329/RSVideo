@@ -57,6 +57,18 @@ from dataset import BuildConfig, load_release, select_records
 
 Key implementation files: [`model/core.py`](model/core.py), [`model/evidence.py`](model/evidence.py), [`model/rewards.py`](model/rewards.py), [`dataset/RSVideo10K.py`](dataset/RSVideo10K.py), and [`tests/`](tests/).
 
+## 🖼️ Figures
+
+The [`figures/`](figures/) directory contains the figures accompanying the RSVideo release, including the pipeline overview, dataset overview, qualitative visualizations, and radar/hot-map summaries:
+
+- [`fig1.pdf`](figures/fig1.pdf)
+- [`PIPELINE.pdf`](figures/PIPELINE.pdf)
+- [`RSVideo.pdf`](figures/RSVideo.pdf)
+- [`rsv10k-overview.pdf`](figures/rsv10k-overview.pdf)
+- [`hot.pdf`](figures/hot.pdf)
+- [`radar.pdf`](figures/radar.pdf)
+- [`leaf/`](figures/leaf/) — fine-grained task/category figures
+
 ## 🔨 Usage
 
 ### Installation
