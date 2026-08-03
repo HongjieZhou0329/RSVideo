@@ -2,9 +2,9 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Rewrite `README.md` into an English-first research-code landing page modeled on the section rhythm of Any2Any, without adding unsupported claims.
+**Goal:** Rewrite `README.md` into an English-first research-code landing page modeled on the section rhythm of Any2Any, and publish the accompanying figures as a navigable visual archive without adding unsupported claims.
 
-**Architecture:** This is a documentation-only change. The README will describe the existing `model/`, `dataset/`, and `tests/` interfaces, then provide verified installation and smoke-test commands. Existing source files and the GitHub Pages homepage remain untouched.
+**Architecture:** This is a documentation-and-visual-artifact change. The README will describe the existing `model/`, `dataset/`, and `tests/` interfaces, embed cropped PNG previews, and link to the original PDFs and a complete task gallery. Existing source files and the GitHub Pages homepage remain untouched.
 
 **Tech Stack:** Markdown, Python 3.10+, PyTorch, Git.
 
@@ -14,22 +14,25 @@
 - Use English as the primary README language.
 - Do not claim benchmark numbers, released model weights, dataset download links, or training scripts that are not present.
 - Keep all commands aligned with the checked-in files and current test commands.
+- Preserve all original figure PDFs; generated PNGs are presentation previews only.
 
 ---
 
-### Task 1: Rewrite the public README
+### Task 1: Rewrite the public README and figure catalog
 
 **Files:**
 - Modify: `README.md`
+- Add: `figures/README.md`
+- Add: `figures/preview/*.png`
 - Reference: `docs/superpowers/specs/2026-08-03-rsvideo-readme-redesign-design.md`
 
 **Interfaces:**
 - Consumes: existing `model/`, `dataset/`, `tests/`, `requirements.txt`, and `pyproject.toml`.
-- Produces: a scannable README containing project identity, status, abstract, structure, setup, usage, dataset contract, reproducibility note, citation guidance, and statement/contact.
+- Produces: a scannable README containing project identity, status, abstract, visual method/dataset explanations, structure, setup, usage, dataset contract, reproducibility note, citation guidance, and statement/contact; plus a complete figure catalog.
 
-- [ ] **Step 1: Replace the current README with the approved section structure**
+- [x] **Step 1: Replace the current README with the approved section structure**
 
-  Use these concrete sections and commands:
+  Use these concrete sections and commands, with the visual summary placed between repository structure and usage:
 
   ```markdown
   # RSVideo: Evidence-Aware Visual Token Selection for Video Reasoning
@@ -37,6 +40,7 @@
   ## 🔥 News
   ## 🌞 Overview
   ## 🧱 Repository Structure
+  ## 🖼️ Visual Summary
   ## 🔨 Usage
   ### Installation
   ### Package Tests
@@ -48,41 +52,43 @@
   ## 🎺 Statement
   ```
 
-  The overview must describe the actual release as a modular source package for visual token selection, evidence parsing, reward calculation, and RSVideo10K release preparation. It must explicitly say that this repository is not a benchmark-results release.
+  The overview must describe the actual release as a modular source package for visual token selection, evidence parsing, reward calculation, and RSVideo10K release preparation. It must explicitly say that this repository is not a benchmark-results release. The visual summary must use `figures/preview/` PNGs and link each image to its original PDF.
 
-- [ ] **Step 2: Verify documentation references**
+- [x] **Step 2: Verify documentation references**
 
   Run:
 
   ```powershell
   $readme = Get-Content -Raw README.md
-  @('model/core.py','model/evidence.py','model/rewards.py','dataset/RSVideo10K.py','tests/','requirements.txt','pyproject.toml') | ForEach-Object {
+  @('model/core.py','model/evidence.py','model/rewards.py','dataset/RSVideo10K.py','tests/','requirements.txt','pyproject.toml','figures/preview/RSVideo.png','figures/README.md') | ForEach-Object {
       if ($readme -notmatch [regex]::Escape($_)) { throw "README is missing $_" }
   }
   ```
 
   Expected: no exception and exit code 0.
 
-- [ ] **Step 3: Run the repository verification**
+- [x] **Step 3: Run the repository verification**
 
   Run:
 
   ```powershell
   python -B -m unittest discover -s tests -v
   python -B dataset/RSVideo10K.py --help > $null
+  $requiredFigures = @('figures/preview/RSVideo.png','figures/preview/PIPELINE.png','figures/preview/rsv10k-overview.png','figures/preview/hot.png','figures/preview/fig1.png','figures/preview/radar.png','figures/preview/leaf_contact_sheet.png')
+  $requiredFigures | ForEach-Object { if (-not (Test-Path $_)) { throw "Missing figure preview $_" } }
   git diff --check
   ```
 
   Expected: six unit tests pass, the dataset CLI exits successfully, and `git diff --check` reports no whitespace errors.
 
-- [ ] **Step 4: Commit the README update**
+- [x] **Step 4: Commit the README update**
 
   ```powershell
-  git add README.md docs/superpowers/specs/2026-08-03-rsvideo-readme-redesign-design.md docs/superpowers/plans/2026-08-03-rsvideo-readme-redesign.md
-  git commit -m "docs: refresh RSVideo research README"
+  git add README.md figures/README.md figures/preview docs/superpowers/specs/2026-08-03-rsvideo-readme-redesign-design.md docs/superpowers/plans/2026-08-03-rsvideo-readme-redesign.md
+  git commit -m "docs: add visual README figure archive"
   ```
 
-- [ ] **Step 5: Push and verify the public repository**
+- [x] **Step 5: Push and verify the public repository**
 
   ```powershell
   git push origin main
