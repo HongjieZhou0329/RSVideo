@@ -1,0 +1,37 @@
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# Build and packaging outputs
+build/
+dist/
+*.egg-info/
+.coverage
+htmlcov/
+
+# Local benchmark data and generated release outputs
+data/
+media/
+outputs/
+artifacts/
+checkpoints/
+manifests/
+*.jsonl
+*.mp4
+*.avi
+*.mov
+*.pt
+*.pth
+*.ckpt
+
+# IDE and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
