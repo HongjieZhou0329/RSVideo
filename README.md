@@ -222,7 +222,13 @@ The complete contract is documented in the function docstrings in [`dataset/sche
 
 ## ⭐ Citation
 
-If you use this repository in an academic project, please cite the associated RSVideo paper when the final bibliographic record is available. The citation block below is intentionally omitted until the authoritative paper metadata is finalized; this release does not fabricate author, venue, or arXiv information.
+If you find RSVideo helpful, please give it a ⭐ and cite it as follows:
+
+```bibtex
+% Coming soon: the official RSVideo BibTeX entry will be added here.
+```
+
+The citation will be updated when the authoritative paper metadata is finalized. This release does not fabricate author, venue, or arXiv information.
 
 ## 🎺 Statement
 
