@@ -88,7 +88,7 @@ figcaption { margin-top: 12px; color: var(--muted); font-size: 0.78rem; line-hei
 .intro-grid h2 { max-width: 650px; }
 .intro-text { max-width: 540px; color: #53687a; font-size: 1.02rem; }
 .intro-text em { color: #0a879b; font-style: normal; font-weight: 800; }
-.stats-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-top: 78px; }
+.stats-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 78px; }
 .stat-card { min-height: 126px; display: flex; flex-direction: column; justify-content: space-between; border-top: 2px solid var(--cyan); padding: 18px 16px; background: #fff; box-shadow: var(--shadow); }
 .stat-card:nth-child(2n) { border-color: var(--orange); }
 .stat-card strong { color: var(--navy-900); font-size: clamp(1.45rem, 2.3vw, 2.1rem); letter-spacing: -0.06em; }
