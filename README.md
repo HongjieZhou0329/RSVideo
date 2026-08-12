@@ -224,11 +224,21 @@ The complete contract is documented in the function docstrings in [`dataset/sche
 
 If you find RSVideo helpful, please give it a ⭐ and cite it as follows:
 
+[Paper](https://arxiv.org/abs/2608.02039)
+
 ```bibtex
-% Coming soon: the official RSVideo BibTeX entry will be added here.
+@misc{zhou2026rsvideo,
+  title         = {RSVideo: Are Your Vision-Language Models Ready for Remote Sensing Videos?},
+  author        = {Hongjie Zhou and Shiqin Wang and Haoyang Chen and Haonan Guo and Di Wang and Juhua Liu and Fu Lin and Yong Luo},
+  year          = {2026},
+  eprint        = {2608.02039},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2608.02039}
+}
 ```
 
-The citation will be updated when the authoritative paper metadata is finalized. This release does not fabricate author, venue, or arXiv information.
+The citation follows the metadata published on arXiv:2608.02039.
 
 ## 🎺 Statement
 
