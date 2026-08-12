@@ -199,7 +199,7 @@ figcaption { margin-top: 12px; color: var(--muted); font-size: 0.78rem; line-hei
 .copy-button { border: 1px solid rgba(34,211,238,0.45); border-radius: 999px; background: transparent; padding: 7px 11px; color: var(--cyan); font: inherit; font-size: 0.7rem; font-weight: 800; cursor: pointer; }
 .copy-button:hover { background: rgba(34,211,238,0.1); }
 .copy-button:disabled { opacity: 0.45; cursor: not-allowed; }
-.bibtex-box pre { max-height: 250px; overflow: auto; margin: 0; padding: 21px; color: #d4e3eb; font: 0.76rem/1.7 "SFMono-Regular", Consolas, "Liberation Mono", monospace; white-space: pre-wrap; }
+.bibtex-box pre { max-height: 250px; overflow: auto; margin: 0; padding: 21px; color: #d4e3eb; font: 0.76rem/1.7 "SFMono-Regular", Consolas, "Liberation Mono", monospace; white-space: pre; }
 .copy-status { min-height: 21px; margin: 0; padding: 0 21px 15px; color: var(--orange) !important; font-size: 0.74rem; }
 
 .site-footer { background: #050c16; color: #91a4b7; }
