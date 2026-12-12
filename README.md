@@ -12,6 +12,8 @@
 
 ## 🔥 News
 
+- **2026.12** — 🎉 [RSVideo](https://arxiv.org/abs/2608.02039) has been accepted to **AAAI 2027**!
+
 - **2026.08** — The minimal source-code release is available on GitHub.
 - This release focuses on a clean package boundary and data-free smoke tests. Videos, private benchmark records, checkpoints, and experiment outputs are intentionally not included.
 
