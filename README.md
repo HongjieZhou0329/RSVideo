@@ -5,6 +5,7 @@
 </p>
 
 <p align="center">
+  <a href="https://arxiv.org/abs/2608.02039"><img src="https://img.shields.io/badge/arXiv-2608.02039-B31B1B?logo=arxiv&amp;logoColor=white" alt="arXiv: 2608.02039"></a>
   <a href="https://hongjiezhou0329.github.io/RSVideo/"><img src="https://img.shields.io/badge/Project%20Page-RSVideo-007C91?logo=githubpages&amp;logoColor=white" alt="RSVideo Project Page"></a>
   <a href="https://huggingface.co/datasets/HongjieZhou0329/RSVideo-Bench"><img src="https://img.shields.io/badge/Hugging%20Face-RSVideo--Bench-FFD21E?logo=huggingface" alt="RSVideo-Bench on Hugging Face"></a>
   <a href="https://github.com/HongjieZhou0329/RSVideo/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="MIT License"></a>
