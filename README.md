@@ -1,7 +1,7 @@
 # RSVideo: Evidence-Aware Visual Token Selection for Video Reasoning
 
 <p align="center">
-  A minimal, modular research-code release for evidence-aware visual token selection, response parsing, reward calculation, and RSVideo10K data preparation.
+  A modular research-code release for evidence-aware visual token selection, response parsing, reward calculation, and RSVideo10K data preparation.
 </p>
 
 <p align="center">
@@ -14,8 +14,9 @@
 
 - **2026.12** — 🎉 [RSVideo](https://arxiv.org/abs/2608.02039) has been accepted to **AAAI 2027**!
 
-- **2026.08** — The minimal source-code release is available on GitHub.
-- This release focuses on a clean package boundary and data-free smoke tests. Videos, private benchmark records, checkpoints, and experiment outputs are intentionally not included.
+- **2026.12** — [RSVideo-Bench](https://huggingface.co/datasets/HongjieZhou0329/RSVideo-Bench) is now publicly available on Hugging Face!
+
+- **2026.08** — The source code is available on GitHub.
 
 ## 🌞 Overview
 
@@ -23,7 +24,7 @@ RSVideo is organized around evidence-aware visual token selection for video reas
 
 The release also provides lightweight utilities for parsing canonical temporal/regional evidence tags and computing evidence-aware rewards. The `dataset/` package contains the validation, deterministic selection, audit, and materialization helpers used to prepare an RSVideo10K-style public release.
 
-This repository is a **minimal source release**. It provides the reusable implementation and release contracts, but it does not claim benchmark results and does not bundle the private or media-heavy assets required for a full experiment.
+This repository is a **source release**. It provides the reusable implementation and release contracts, but it does not claim benchmark results and does not bundle the private or media-heavy assets required for a full experiment.
 
 ## 🧱 Repository Structure
 
@@ -82,7 +83,7 @@ Download the original figure: [`RSVideo.pdf`](figures/RSVideo.pdf).
   <img src="figures/preview/PIPELINE.png" alt="RSVideo dataset construction pipeline" width="100%">
 </p>
 
-The dataset workflow covers source registration and decoding, data cleaning, spatiotemporal evidence annotation, question-and-answer correction, quality gates, independent review, and non-overlapping split release. The resulting public-facing artifacts are represented by the RSVideo-Instruct and RSVideo-Bench labels in the figure; the media-heavy source data and benchmark records are not bundled in this minimal code release.
+The dataset workflow covers source registration and decoding, data cleaning, spatiotemporal evidence annotation, question-and-answer correction, quality gates, independent review, and non-overlapping split release. The resulting public-facing artifacts are represented by the RSVideo-Instruct and RSVideo-Bench labels in the figure; the media-heavy source data and benchmark records are not bundled in this code release.
 
 Download the original figure: [`PIPELINE.pdf`](figures/PIPELINE.pdf).
 
